@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Inter";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Dark fintech theme - only dark mode */
+    --background: 0.118 0.008 264;
+    --foreground: 0.91 0.012 252;
+    --card: 0.148 0.01 261;
+    --card-foreground: 0.91 0.012 252;
+    --popover: 0.155 0.011 260;
+    --popover-foreground: 0.91 0.012 252;
+    --primary: 0.76 0.18 158;
+    --primary-foreground: 0.118 0.008 264;
+    --secondary: 0.19 0.013 258;
+    --secondary-foreground: 0.91 0.012 252;
+    --muted: 0.175 0.011 260;
+    --muted-foreground: 0.62 0.02 254;
+    --accent: 0.19 0.013 258;
+    --accent-foreground: 0.91 0.012 252;
+    --destructive: 0.637 0.22 22;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.22 0.015 258;
+    --input: 0.22 0.015 258;
+    --ring: 0.76 0.18 158;
+    /* Chart colors */
+    --chart-1: 0.76 0.18 158;
+    --chart-2: 0.6 0.17 240;
+    --chart-3: 0.72 0.15 192;
+    --chart-4: 0.75 0.16 70;
+    --chart-5: 0.637 0.22 22;
+    /* Sidebar */
+    --sidebar: 0.135 0.01 262;
+    --sidebar-foreground: 0.91 0.012 252;
+    --sidebar-primary: 0.76 0.18 158;
+    --sidebar-primary-foreground: 0.118 0.008 264;
+    --sidebar-accent: 0.19 0.013 258;
+    --sidebar-accent-foreground: 0.91 0.012 252;
+    --sidebar-border: 0.22 0.015 258;
+    --sidebar-ring: 0.76 0.18 158;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", "PlusJakartaSans", sans-serif;
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "BricolageGrotesque", "Inter", sans-serif;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.135 0.01 262);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.22 0.015 258);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.28 0.018 258);
+}
+
+/* Neon glow for accent elements */
+.glow-green {
+  box-shadow: 0 0 12px oklch(0.76 0.18 158 / 0.3);
+}
+.glow-blue {
+  box-shadow: 0 0 12px oklch(0.6 0.17 240 / 0.3);
+}
+.glow-red {
+  box-shadow: 0 0 12px oklch(0.637 0.22 22 / 0.3);
+}
